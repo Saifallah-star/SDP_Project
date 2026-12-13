@@ -9,10 +9,14 @@
 .button:hover{-fx-opacity:0.85;}
 .button:focused{-fx-border-color:-c-text;-fx-border-radius:12;}
 .button:disabled{-fx-opacity:0.45;}
-.primary-btn{-fx-background-color:-c-accent;-fx-text-fill:-c-on;}
-.primary-btn .icon{-fx-fill:-c-on;}
-.danger-btn{-fx-background-color:-c-badbg;-fx-text-fill:-c-bad;}
-.danger-btn .icon{-fx-fill:-c-bad;}
+.primary-btn{-fx-background-color:-c-btn-primary;-fx-text-fill:-c-btn-primary-on;}
+.primary-btn .icon{-fx-fill:-c-btn-primary-on;}
+.success-btn{-fx-background-color:-c-btn-success;-fx-text-fill:-c-btn-success-on;}
+.success-btn .icon{-fx-fill:-c-btn-success-on;}
+.danger-btn{-fx-background-color:-c-btn-danger-bg;-fx-text-fill:-c-btn-danger;}
+.danger-btn .icon{-fx-fill:-c-btn-danger;}
+.info-btn{-fx-background-color:-c-btn-info-bg;-fx-text-fill:-c-btn-info;}
+.info-btn .icon{-fx-fill:-c-btn-info;}
 .text-field,.combo-box,.date-picker,.spinner{-fx-background-color:-c-line,-c-surface;-fx-background-insets:0,1;-fx-background-radius:11,10;-fx-pref-height:38;}
 .date-picker>.text-field,.spinner>.text-field{-fx-background-color:transparent;}
 .text-field{-fx-text-fill:-c-text;-fx-prompt-text-fill:-c-muted;}

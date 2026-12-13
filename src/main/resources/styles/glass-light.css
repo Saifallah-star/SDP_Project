@@ -12,5 +12,13 @@
     -c-bad: #ffffff;
     -c-badbg: #111111;
     -c-on: #ffffff;
+    -c-btn-primary: #2563eb;
+    -c-btn-primary-on: #ffffff;
+    -c-btn-success: #15803d;
+    -c-btn-success-on: #ffffff;
+    -c-btn-danger-bg: #fee2e2;
+    -c-btn-danger: #b91c1c;
+    -c-btn-info-bg: #e0f2fe;
+    -c-btn-info: #0369a1;
     -fx-base: -c-surface;
 }

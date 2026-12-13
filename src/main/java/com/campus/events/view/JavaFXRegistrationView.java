@@ -84,7 +84,7 @@ public class JavaFXRegistrationView extends HBox implements IRegistrationView {
         });
 
         Button registerButton = new Button("Register");
-        registerButton.getStyleClass().add("primary-btn");
+        registerButton.getStyleClass().add("success-btn");
         registerButton.setMaxWidth(Double.MAX_VALUE);
         registerButton.setOnAction(e -> {
             if (controller != null) {

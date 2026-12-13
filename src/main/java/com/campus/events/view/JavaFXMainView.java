@@ -105,6 +105,7 @@ public class JavaFXMainView extends Application {
             applyTheme();
         });
 
+        demoButton.getStyleClass().add("info-btn");
         demoButton.setOnAction(e -> runMinimumDemo());
         demoButton.setGraphic(GlassUI.icon(GlassUI.PLAY));
         createButton.getStyleClass().add("primary-btn");
