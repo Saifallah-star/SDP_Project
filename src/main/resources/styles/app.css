@@ -1,11 +1,11 @@
-.root{-fx-font-family:"Segoe UI","Inter",sans-serif;-fx-font-size:13px;-fx-background-color:-c-bg;-fx-accent:-c-accent;-fx-focus-color:-c-accent;-fx-faint-focus-color:transparent;}
+.root{-fx-font-family:"Segoe UI";-fx-font-size:13px;-fx-background-color:-c-bg;-fx-accent:-c-accent;-fx-focus-color:-c-accent;-fx-faint-focus-color:transparent;}
 .label,.check-box{-fx-text-fill:-c-text;}
 .app-title{-fx-font-size:20px;-fx-font-weight:bold;}
 .app-subtitle,.muted,.field-label{-fx-text-fill:-c-muted;}
 .header,.card{-fx-background-color:-c-surface;-fx-background-radius:18;-fx-border-color:-c-line;-fx-border-radius:18;}
 .section-title{-fx-font-size:15px;-fx-font-weight:bold;}
 .icon{-fx-fill:-c-accent;}
-.button{-fx-background-color:-c-soft;-fx-text-fill:-c-accent;-fx-background-radius:12;-fx-padding:9 16;-fx-font-weight:bold;-fx-cursor:hand;-fx-graphic-text-gap:8;}
+.button{-fx-background-color:-c-soft;-fx-text-fill:-c-accent;-fx-background-radius:12;-fx-border-color:transparent;-fx-border-width:1.5;-fx-border-radius:12;-fx-padding:9 16;-fx-font-weight:bold;-fx-cursor:hand;-fx-graphic-text-gap:8;}
 .button:hover{-fx-opacity:0.85;}
 .button:focused{-fx-border-color:-c-text;-fx-border-radius:12;}
 .button:disabled{-fx-opacity:0.45;}
@@ -18,9 +18,9 @@
 .info-btn{-fx-background-color:-c-btn-info-bg;-fx-text-fill:-c-btn-info;}
 .info-btn .icon{-fx-fill:-c-btn-info;}
 .text-field,.combo-box,.date-picker,.spinner{-fx-background-color:-c-line,-c-surface;-fx-background-insets:0,1;-fx-background-radius:11,10;-fx-pref-height:38;}
-.date-picker>.text-field,.spinner>.text-field{-fx-background-color:transparent;}
 .text-field{-fx-text-fill:-c-text;-fx-prompt-text-fill:-c-muted;}
-.text-field:focused,.combo-box:focused{-fx-background-color:-c-accent,-c-surface;}
+.text-field:focused,.combo-box:focused,.date-picker:focused,.spinner:focused,.date-picker:focus-within,.spinner:focus-within{-fx-background-color:-c-accent,-c-surface;}
+.date-picker>.text-field,.spinner>.text-field,.date-picker>.text-field:focused,.spinner>.text-field:focused{-fx-background-color:transparent;}
 .date-picker .arrow-button,.spinner .increment-arrow-button,.spinner .decrement-arrow-button{-fx-background-color:transparent;}
 .combo-box-popup .list-view,.date-picker-popup{-fx-background-color:-c-surface;-fx-background-radius:12;-fx-border-color:-c-line;-fx-border-radius:12;}
 .tab-pane>.tab-header-area>.tab-header-background{-fx-background-color:transparent;}
@@ -33,15 +33,17 @@
 .table-view .column-header-background{-fx-background-color:-c-soft;-fx-background-radius:12 12 0 0;}
 .table-view .column-header,.table-view .filler{-fx-background-color:transparent;-fx-size:42;}
 .table-view .column-header .label{-fx-text-fill:-c-accent;-fx-font-weight:bold;-fx-alignment:center-left;-fx-padding:0 0 0 8;}
-.table-row-cell{-fx-background-color:-c-surface;-fx-cell-size:46;-fx-border-color:transparent transparent -c-line transparent;}
+.table-row-cell{-fx-background-color:-c-surface;-fx-cell-size:46;-fx-border-color:transparent transparent -c-line transparent;-fx-border-width:0 0 1 0;}
 .table-row-cell:odd{-fx-background-color:-c-alt;}
 .table-row-cell:empty{-fx-background-color:transparent;-fx-border-color:transparent;}
 .table-row-cell:filled:hover,.table-row-cell:filled:selected{-fx-background-color:-c-soft;}
-.table-row-cell:filled:selected{-fx-border-color:transparent transparent transparent -c-accent;-fx-border-width:0 0 0 4;}
+.table-row-cell:filled:selected{-fx-border-color:transparent transparent -c-line -c-accent;-fx-border-width:0 0 1 4;}
 .table-cell{-fx-text-fill:-c-text;-fx-alignment:center-left;-fx-padding:0 8;-fx-border-color:transparent;}
-.list-cell{-fx-background-color:-c-surface;-fx-text-fill:-c-text;-fx-padding:11 12;}
-.list-cell:filled:odd{-fx-background-color:-c-alt;}
-.list-cell:filled:hover,.list-cell:filled:selected{-fx-background-color:-c-soft;}
+.combo-box>.list-cell{-fx-background-color:transparent;-fx-text-fill:-c-text;-fx-padding:0 8 0 12;}
+.list-view .list-cell{-fx-background-color:-c-surface;-fx-text-fill:-c-text;-fx-padding:11 12;}
+.list-view .list-cell:empty{-fx-background-color:transparent;}
+.list-view .list-cell:filled:odd{-fx-background-color:-c-alt;}
+.list-view .list-cell:filled:hover,.list-view .list-cell:filled:selected{-fx-background-color:-c-soft;}
 .pill{-fx-padding:3 12;-fx-background-radius:20;-fx-font-weight:bold;-fx-font-size:12px;}
 .pill-ok{-fx-background-color:-c-okbg;-fx-text-fill:-c-ok;}
 .pill-bad{-fx-background-color:-c-badbg;-fx-text-fill:-c-bad;}
