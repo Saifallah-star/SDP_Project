@@ -1,0 +1,53 @@
+.root{-fx-font-family:"Segoe UI","Inter",sans-serif;-fx-font-size:13px;-fx-background-color:-c-bg;-fx-accent:-c-accent;-fx-focus-color:-c-accent;-fx-faint-focus-color:transparent;}
+.label,.check-box{-fx-text-fill:-c-text;}
+.app-title{-fx-font-size:20px;-fx-font-weight:bold;}
+.app-subtitle,.muted,.field-label{-fx-text-fill:-c-muted;}
+.header,.card{-fx-background-color:-c-surface;-fx-background-radius:18;-fx-border-color:-c-line;-fx-border-radius:18;}
+.section-title{-fx-font-size:15px;-fx-font-weight:bold;}
+.icon{-fx-fill:-c-accent;}
+.button{-fx-background-color:-c-soft;-fx-text-fill:-c-accent;-fx-background-radius:12;-fx-padding:9 16;-fx-font-weight:bold;-fx-cursor:hand;-fx-graphic-text-gap:8;}
+.button:hover{-fx-opacity:0.85;}
+.button:focused{-fx-border-color:-c-text;-fx-border-radius:12;}
+.button:disabled{-fx-opacity:0.45;}
+.primary-btn{-fx-background-color:-c-accent;-fx-text-fill:-c-on;}
+.primary-btn .icon{-fx-fill:-c-on;}
+.danger-btn{-fx-background-color:-c-badbg;-fx-text-fill:-c-bad;}
+.danger-btn .icon{-fx-fill:-c-bad;}
+.text-field,.combo-box,.date-picker,.spinner{-fx-background-color:-c-line,-c-surface;-fx-background-insets:0,1;-fx-background-radius:11,10;-fx-pref-height:38;}
+.date-picker>.text-field,.spinner>.text-field{-fx-background-color:transparent;}
+.text-field{-fx-text-fill:-c-text;-fx-prompt-text-fill:-c-muted;}
+.text-field:focused,.combo-box:focused{-fx-background-color:-c-accent,-c-surface;}
+.date-picker .arrow-button,.spinner .increment-arrow-button,.spinner .decrement-arrow-button{-fx-background-color:transparent;}
+.combo-box-popup .list-view,.date-picker-popup{-fx-background-color:-c-surface;-fx-background-radius:12;-fx-border-color:-c-line;-fx-border-radius:12;}
+.tab-pane>.tab-header-area>.tab-header-background{-fx-background-color:transparent;}
+.tab-pane .tab{-fx-background-color:transparent;-fx-background-radius:12;-fx-padding:8 16;-fx-cursor:hand;}
+.tab-pane .tab:selected{-fx-background-color:-c-soft;}
+.tab .tab-label{-fx-text-fill:-c-muted;-fx-font-weight:bold;-fx-graphic-text-gap:8;}
+.tab:selected .tab-label{-fx-text-fill:-c-accent;}
+.tab .focus-indicator{-fx-border-color:transparent;}
+.table-view,.list-view{-fx-background-color:-c-surface;-fx-background-radius:12;-fx-border-color:-c-line;-fx-border-radius:12;-fx-padding:1;}
+.table-view .column-header-background{-fx-background-color:-c-soft;-fx-background-radius:12 12 0 0;}
+.table-view .column-header,.table-view .filler{-fx-background-color:transparent;-fx-size:42;}
+.table-view .column-header .label{-fx-text-fill:-c-accent;-fx-font-weight:bold;-fx-alignment:center-left;-fx-padding:0 0 0 8;}
+.table-row-cell{-fx-background-color:-c-surface;-fx-cell-size:46;-fx-border-color:transparent transparent -c-line transparent;}
+.table-row-cell:odd{-fx-background-color:-c-alt;}
+.table-row-cell:empty{-fx-background-color:transparent;-fx-border-color:transparent;}
+.table-row-cell:filled:hover,.table-row-cell:filled:selected{-fx-background-color:-c-soft;}
+.table-row-cell:filled:selected{-fx-border-color:transparent transparent transparent -c-accent;-fx-border-width:0 0 0 4;}
+.table-cell{-fx-text-fill:-c-text;-fx-alignment:center-left;-fx-padding:0 8;-fx-border-color:transparent;}
+.list-cell{-fx-background-color:-c-surface;-fx-text-fill:-c-text;-fx-padding:11 12;}
+.list-cell:filled:odd{-fx-background-color:-c-alt;}
+.list-cell:filled:hover,.list-cell:filled:selected{-fx-background-color:-c-soft;}
+.pill{-fx-padding:3 12;-fx-background-radius:20;-fx-font-weight:bold;-fx-font-size:12px;}
+.pill-ok{-fx-background-color:-c-okbg;-fx-text-fill:-c-ok;}
+.pill-bad{-fx-background-color:-c-badbg;-fx-text-fill:-c-bad;}
+.pill-info{-fx-background-color:-c-soft;-fx-text-fill:-c-accent;}
+.scroll-bar,.scroll-bar .track{-fx-background-color:transparent;}
+.scroll-bar .thumb{-fx-background-color:-c-line;-fx-background-radius:8;}
+.scrim{-fx-background-color:rgba(10,12,28,0.55);}
+.modal{-fx-background-color:-c-surface;-fx-background-radius:22;-fx-effect:dropshadow(gaussian,rgba(0,0,0,0.3),30,0,0,10);}
+.segment{-fx-background-color:transparent;-fx-text-fill:-c-muted;-fx-background-radius:10;-fx-padding:8 0;-fx-font-weight:bold;-fx-cursor:hand;}
+.segment:selected{-fx-background-color:-c-soft;-fx-text-fill:-c-accent;}
+.toast{-fx-padding:11 18;-fx-background-radius:14;-fx-font-weight:bold;}
+.progress-bar>.track{-fx-background-color:-c-line;-fx-background-radius:8;}
+.progress-bar>.bar{-fx-background-color:-c-text;-fx-background-radius:8;-fx-background-insets:0;}

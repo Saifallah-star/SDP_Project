@@ -1,0 +1,16 @@
+.root {
+    -c-bg: #ffffff;
+    -c-surface: #ffffff;
+    -c-alt: #fafafa;
+    -c-line: #dddddd;
+    -c-text: #111111;
+    -c-muted: #666666;
+    -c-accent: #111111;
+    -c-soft: #eeeeee;
+    -c-ok: #111111;
+    -c-okbg: #eeeeee;
+    -c-bad: #ffffff;
+    -c-badbg: #111111;
+    -c-on: #ffffff;
+    -fx-base: -c-surface;
+}
