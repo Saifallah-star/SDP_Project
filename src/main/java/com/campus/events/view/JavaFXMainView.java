@@ -92,10 +92,7 @@ public class JavaFXMainView extends Application {
         Label title = new Label("Campus Event Management");
         title.getStyleClass().add("app-title");
 
-        Label subtitle = new Label("Scenario B, MVC architecture");
-        subtitle.getStyleClass().add("app-subtitle");
-
-        VBox titleBlock = new VBox(2, title, subtitle);
+        VBox titleBlock = new VBox(1, title);
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
