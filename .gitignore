@@ -1,4 +1,5 @@
-model/
+/model/
 .vscode/
 Docs/
 target/
+.idea/
