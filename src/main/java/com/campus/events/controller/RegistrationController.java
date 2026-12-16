@@ -1,7 +1,9 @@
 package com.campus.events.controller;
 
+import com.campus.events.model.CampusDataRepository;
 import com.campus.events.model.CancelCommand;
 import com.campus.events.model.CommandInvoker;
+import com.campus.events.model.CsvCampusDataStore;
 import com.campus.events.model.Event;
 import com.campus.events.model.EventRegistrationFacade;
 import com.campus.events.model.Participant;
@@ -17,6 +19,7 @@ public class RegistrationController {
     private final EventController eventController;
     private final CommandInvoker invoker;
     private final EventRegistrationFacade facade;
+    private final CampusDataRepository repository;
     private final List<Participant> participants = new ArrayList<>();
     private Event selectedEvent;
     private int nextParticipantNumber = 1;
@@ -26,10 +29,37 @@ public class RegistrationController {
             EventController eventController,
             CommandInvoker invoker,
             EventRegistrationFacade facade) {
+        this(view, eventController, invoker, facade, new CsvCampusDataStore());
+    }
+
+    public RegistrationController(
+            IRegistrationView view,
+            EventController eventController,
+            CommandInvoker invoker,
+            EventRegistrationFacade facade,
+            CampusDataRepository repository) {
         this.view = view;
         this.eventController = eventController;
         this.invoker = invoker;
         this.facade = facade;
+        this.repository = repository;
+        loadStoredParticipants();
+    }
+
+    private void loadStoredParticipants() {
+        if (repository == null) {
+            return;
+        }
+        try {
+            participants.addAll(repository.loadParticipants());
+            List<String> ids = new ArrayList<>(participants.size());
+            for (Participant participant : participants) {
+                ids.add(participant.getId());
+            }
+            nextParticipantNumber = CampusDataRepository.nextSequenceNumber(ids);
+        } catch (RuntimeException ex) {
+            view.showError("Could not load saved participants: " + ex.getMessage());
+        }
     }
 
     public Participant handleAddParticipant(String name, String role) {
@@ -45,6 +75,13 @@ public class RegistrationController {
         String id = String.format("P-%03d", nextParticipantNumber++);
         Participant participant = new Participant(id, name.trim(), role);
         participants.add(participant);
+        if (repository != null) {
+            try {
+                repository.saveParticipants(participants);
+            } catch (RuntimeException ex) {
+                view.showError("Could not save participants: " + ex.getMessage());
+            }
+        }
         view.showParticipants(new ArrayList<>(participants));
         view.showMessage("Added participant: " + participant.getName());
         return participant;
@@ -52,32 +89,38 @@ public class RegistrationController {
 
     public void handleRegister(Participant participant, Event event) {
         RegisterCommand command = new RegisterCommand(facade, participant, event);
+        executeRegistrationCommand(command, command::isSucceeded, event);
+    }
+
+    public void handleCancel(Participant participant, Event event) {
+        CancelCommand command = new CancelCommand(facade, participant, event);
+        executeRegistrationCommand(command, command::isSucceeded, event);
+    }
+
+    private void executeRegistrationCommand(
+            com.campus.events.model.Command command,
+            java.util.function.BooleanSupplier succeededCheck,
+            Event event) {
         invoker.setCommand(command);
         invoker.trigger();
 
         selectedEvent = event;
+        boolean succeeded = succeededCheck.getAsBoolean();
+        if (succeeded) {
+            eventController.saveEvents();
+        }
         syncAfterChange();
 
-        if (command.isSucceeded()) {
+        if (succeeded) {
             view.showMessage(facade.getLastMessage());
         } else {
             view.showError(facade.getLastMessage());
         }
     }
 
-    public void handleCancel(Participant participant, Event event) {
-        CancelCommand command = new CancelCommand(facade, participant, event);
-        invoker.setCommand(command);
-        invoker.trigger();
-
-        selectedEvent = event;
-        syncAfterChange();
-
-        if (command.isSucceeded()) {
-            view.showMessage(facade.getLastMessage());
-        } else {
-            view.showError(facade.getLastMessage());
-        }
+    public void refreshParticipants() {
+        view.showParticipants(new ArrayList<>(participants));
+        handleSelectEvent(selectedEvent);
     }
 
     public void handleSelectEvent(Event event) {

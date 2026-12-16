@@ -1,5 +1,7 @@
 package com.campus.events.controller;
 
+import com.campus.events.model.CampusDataRepository;
+import com.campus.events.model.CsvCampusDataStore;
 import com.campus.events.model.Event;
 import com.campus.events.model.EventRegistrationFacade;
 import com.campus.events.model.Observer;
@@ -15,13 +17,36 @@ import java.util.List;
 public class EventController {
     private final IEventView view;
     private final EventRegistrationFacade facade;
+    private final CampusDataRepository repository;
     private final List<Event> events = new ArrayList<>();
     private final List<Observer> observers = new ArrayList<>();
     private int nextEventNumber = 1;
 
     public EventController(IEventView view, EventRegistrationFacade facade) {
+        this(view, facade, new CsvCampusDataStore());
+    }
+
+    public EventController(IEventView view, EventRegistrationFacade facade, CampusDataRepository repository) {
         this.view = view;
         this.facade = facade;
+        this.repository = repository;
+        loadStoredEvents();
+    }
+
+    private void loadStoredEvents() {
+        if (repository == null) {
+            return;
+        }
+        try {
+            events.addAll(repository.loadEvents());
+            List<String> ids = new ArrayList<>(events.size());
+            for (Event event : events) {
+                ids.add(event.getId());
+            }
+            nextEventNumber = CampusDataRepository.nextSequenceNumber(ids);
+        } catch (RuntimeException ex) {
+            view.showError("Could not load saved events: " + ex.getMessage());
+        }
     }
 
     public void attachObserver(Observer observer) {
@@ -54,11 +79,23 @@ public class EventController {
             event.registerObserver(observer);
         }
         events.add(event);
+        saveEvents();
 
         event.notifyObservers("Event created (capacity: " + capacity + ", waitlist: " + waitlistAllowed + ")");
         refreshEvents();
         view.showMessage("Created event: " + event.getTitle());
         return event;
+    }
+
+    public void saveEvents() {
+        if (repository == null) {
+            return;
+        }
+        try {
+            repository.saveEvents(events);
+        } catch (RuntimeException ex) {
+            view.showError("Could not save events: " + ex.getMessage());
+        }
     }
 
     public void handlePolicyChange(String policyName) {

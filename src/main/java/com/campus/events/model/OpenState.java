@@ -11,7 +11,7 @@ public class OpenState implements EventState {
         }
         if (e.getAvailableSeats() <= 0) {
             e.setState(new FullState());
-            return e.register(p);
+            return e.getState().register(e, p);
         }
 
         e.addRegisteredParticipant(p);

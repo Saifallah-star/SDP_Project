@@ -3,7 +3,9 @@ package com.campus.events.view;
 import com.campus.events.controller.EventController;
 import com.campus.events.controller.NotificationController;
 import com.campus.events.controller.RegistrationController;
+import com.campus.events.model.CampusDataRepository;
 import com.campus.events.model.CommandInvoker;
+import com.campus.events.model.CsvCampusDataStore;
 import com.campus.events.model.Event;
 import com.campus.events.model.EventRegistrationFacade;
 import com.campus.events.model.Participant;
@@ -77,15 +79,20 @@ public class JavaFXMainView extends Application {
     private void wireMvc() {
         EventRegistrationFacade facade = new EventRegistrationFacade();
         CommandInvoker invoker = new CommandInvoker();
+        CampusDataRepository repository = new CsvCampusDataStore();
 
-        eventController = new EventController(eventView, facade);
-        registrationController = new RegistrationController(registrationView, eventController, invoker, facade);
+        eventController = new EventController(eventView, facade, repository);
+        registrationController = new RegistrationController(
+                registrationView, eventController, invoker, facade, repository);
         NotificationController notificationController = new NotificationController(notificationView, eventController);
 
         eventView.setController(eventController);
         eventView.setOnEventsChanged(registrationView::updateEvents);
         registrationView.setController(registrationController);
         notificationView.setController(notificationController);
+
+        eventController.refreshEvents();
+        registrationController.refreshParticipants();
     }
 
     private HBox buildHeader() {
