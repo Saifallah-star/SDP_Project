@@ -1,4 +1,8 @@
-package com.campus.events.model;
+package com.campus.events.Model.State.Concrete;
+
+import com.campus.events.Model.Entity.Event;
+import com.campus.events.Model.Entity.Participant;
+import com.campus.events.Model.State.Interface.EventState;
 
 public class OpenState implements EventState {
     @Override

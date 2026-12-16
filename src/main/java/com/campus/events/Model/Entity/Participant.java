@@ -1,4 +1,4 @@
-package com.campus.events.model;
+package com.campus.events.Model.Entity;
 
 import java.util.Objects;
 

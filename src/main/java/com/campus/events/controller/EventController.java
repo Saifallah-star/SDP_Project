@@ -1,10 +1,10 @@
 package com.campus.events.controller;
 
-import com.campus.events.model.CampusDataRepository;
-import com.campus.events.model.CsvCampusDataStore;
-import com.campus.events.model.Event;
+import com.campus.events.Model.Entity.Event;
+import com.campus.events.Model.Repository.CampusDataRepository;
+import com.campus.events.Model.Repository.CsvCampusDataStore;
+import com.campus.events.Observer.Interface.Observer;
 import com.campus.events.model.EventRegistrationFacade;
-import com.campus.events.model.Observer;
 import com.campus.events.model.OpenRegistrationPolicy;
 import com.campus.events.model.RegistrationPolicy;
 import com.campus.events.model.StaffOnlyPolicy;

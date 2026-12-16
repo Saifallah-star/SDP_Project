@@ -1,12 +1,12 @@
 package com.campus.events.controller;
 
-import com.campus.events.model.CampusDataRepository;
+import com.campus.events.Model.Entity.Event;
+import com.campus.events.Model.Entity.Participant;
+import com.campus.events.Model.Repository.CampusDataRepository;
+import com.campus.events.Model.Repository.CsvCampusDataStore;
 import com.campus.events.model.CancelCommand;
 import com.campus.events.model.CommandInvoker;
-import com.campus.events.model.CsvCampusDataStore;
-import com.campus.events.model.Event;
 import com.campus.events.model.EventRegistrationFacade;
-import com.campus.events.model.Participant;
 import com.campus.events.model.RegisterCommand;
 import com.campus.events.view.IRegistrationView;
 import java.util.ArrayList;

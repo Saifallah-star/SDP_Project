@@ -1,4 +1,6 @@
-package com.campus.events.model;
+package com.campus.events.Observer.Interface;
+
+import com.campus.events.Model.Entity.Event;
 
 /**
  * Receives notifications when a monitored {@link Event} changes state or registrations.

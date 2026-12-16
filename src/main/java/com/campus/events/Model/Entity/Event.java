@@ -1,4 +1,14 @@
-package com.campus.events.model;
+package com.campus.events.Model.Entity;
+
+import com.campus.events.Model.State.Concrete.ClosedState;
+import com.campus.events.Model.State.Concrete.FullState;
+import com.campus.events.Model.State.Concrete.OpenState;
+import com.campus.events.Model.State.Interface.EventState;
+import com.campus.events.Observer.Concrete.ActivityAuditLog;
+import com.campus.events.Observer.Concrete.ParticipantNotice;
+import com.campus.events.Observer.Concrete.WaitlistHandler;
+import com.campus.events.Observer.Interface.Observer;
+import com.campus.events.Observer.Interface.Subject;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

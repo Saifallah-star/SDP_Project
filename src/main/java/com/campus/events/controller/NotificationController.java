@@ -1,7 +1,7 @@
 package com.campus.events.controller;
 
-import com.campus.events.model.Event;
-import com.campus.events.model.Observer;
+import com.campus.events.Model.Entity.Event;
+import com.campus.events.Observer.Interface.Observer;
 import com.campus.events.view.INotificationView;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;

@@ -1,6 +1,6 @@
 package com.campus.events.view;
 
-import com.campus.events.model.Participant;
+import com.campus.events.Model.Entity.Participant;
 import java.util.List;
 import java.util.Queue;
 

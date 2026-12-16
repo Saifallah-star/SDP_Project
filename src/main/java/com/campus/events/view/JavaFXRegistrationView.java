@@ -1,8 +1,8 @@
 package com.campus.events.view;
 
 import com.campus.events.controller.RegistrationController;
-import com.campus.events.model.Event;
-import com.campus.events.model.Participant;
+import com.campus.events.Model.Entity.Event;
+import com.campus.events.Model.Entity.Participant;
 import java.util.List;
 import java.util.Queue;
 import javafx.beans.property.SimpleStringProperty;
