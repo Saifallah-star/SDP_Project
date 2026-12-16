@@ -1,4 +1,14 @@
-package com.campus.events.model;
+package com.campus.events.Model.Entity;
+
+import com.campus.events.Model.State.Concrete.ClosedState;
+import com.campus.events.Model.State.Concrete.FullState;
+import com.campus.events.Model.State.Concrete.OpenState;
+import com.campus.events.Model.State.Interface.EventState;
+import com.campus.events.Observer.Concrete.ActivityAuditLog;
+import com.campus.events.Observer.Concrete.ParticipantNotice;
+import com.campus.events.Observer.Concrete.WaitlistHandler;
+import com.campus.events.Observer.Interface.Observer;
+import com.campus.events.Observer.Interface.Subject;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -8,7 +18,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Queue;
 
-public class Event {
+public class Event implements Subject {
     private final String id;
     private final String title;
     private final LocalDate date;
@@ -17,6 +27,7 @@ public class Event {
     private EventState state;
     private final List<Participant> registeredParticipants = new ArrayList<>();
     private final Queue<Participant> waitlist = new LinkedList<>();
+    private final List<Observer> observers = new ArrayList<>();
 
     public Event(String id, String title, LocalDate date, int capacity, boolean waitlistAllowed) {
         this.id = Objects.requireNonNull(id, "Event id cannot be null");
@@ -25,14 +36,85 @@ public class Event {
         this.capacity = Math.max(0, capacity);
         this.waitlistAllowed = waitlistAllowed;
         this.state = (this.capacity <= 0) ? new FullState() : new OpenState();
+        attachDefaultObservers();
+    }
+
+    private void attachDefaultObservers() {
+        registerObserver(ParticipantNotice.getInstance());
+        registerObserver(ActivityAuditLog.getInstance());
+        registerObserver(WaitlistHandler.getInstance());
+    }
+
+    @Override
+    public void registerObserver(Observer observer) {
+        if (observer != null && !observers.contains(observer)) {
+            observers.add(observer);
+        }
+    }
+
+    @Override
+    public void removeObserver(Observer observer) {
+        observers.remove(observer);
+    }
+
+    @Override
+    public void notifyObservers(String message) {
+        if (message == null || message.isBlank()) {
+            return;
+        }
+        for (Observer observer : new ArrayList<>(observers)) {
+            observer.update(this, message);
+        }
     }
 
     public boolean register(Participant p) {
-        return state.register(this, p);
+        boolean wasFull = state instanceof FullState;
+        boolean wasRegistered = isRegistered(p);
+        boolean wasWaitlisted = isWaitlisted(p);
+
+        boolean succeeded = state.register(this, p);
+        if (!succeeded || p == null) {
+            return false;
+        }
+
+        if (isRegistered(p) && !wasRegistered) {
+            String suffix = (state instanceof FullState && !wasFull) ? " (event is now Full)" : "";
+            notifyObservers("Registered: " + formatParticipant(p) + suffix);
+        } else if (isWaitlisted(p) && !wasWaitlisted) {
+            notifyObservers("Added to waitlist: " + formatParticipant(p));
+        }
+        return true;
     }
 
     public boolean cancel(Participant p) {
-        return state.cancel(this, p);
+        boolean wasRegistered = isRegistered(p);
+        boolean wasWaitlisted = isWaitlisted(p);
+        boolean wasFull = state instanceof FullState;
+        Participant nextWaitlisted = waitlist.peek();
+
+        boolean succeeded = state.cancel(this, p);
+        if (!succeeded || p == null) {
+            return false;
+        }
+
+        if (wasWaitlisted && !isWaitlisted(p)) {
+            notifyObservers("Removed from waitlist: " + formatParticipant(p));
+        } else if (wasRegistered) {
+            if (nextWaitlisted != null && isRegistered(nextWaitlisted)) {
+                notifyObservers("Cancelled registration: " + formatParticipant(p)
+                        + "; promoted from waitlist: " + formatParticipant(nextWaitlisted));
+            } else if (wasFull && state instanceof OpenState) {
+                notifyObservers("Cancelled registration: " + formatParticipant(p)
+                        + " (seat opened: " + getAvailableSeats() + " available)");
+            } else {
+                notifyObservers("Cancelled registration: " + formatParticipant(p));
+            }
+        }
+        return true;
+    }
+
+    private String formatParticipant(Participant p) {
+        return p.getName() + " [" + p.getId() + "]";
     }
 
     public EventState getState() {
@@ -44,14 +126,24 @@ public class Event {
     }
 
     public void closeEvent() {
+        if (state instanceof ClosedState) {
+            return;
+        }
         setState(new ClosedState());
+        notifyObservers("Event closed");
     }
 
     public void openEvent() {
+        boolean wasClosed = state instanceof ClosedState;
         if (getAvailableSeats() > 0) {
-            setState(new OpenState());
-        } else {
+            if (!(state instanceof OpenState)) {
+                setState(new OpenState());
+            }
+        } else if (!(state instanceof FullState)) {
             setState(new FullState());
+        }
+        if (wasClosed) {
+            notifyObservers("Event reopened (" + getStatus() + ")");
         }
     }
 
