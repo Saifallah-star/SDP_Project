@@ -23,6 +23,10 @@ public final class ActivityAuditLog extends AbstractObserverLog {
 
     @Override
     protected String formatEntry(Event event, String message) {
+        return formatAudit(event, message);
+    }
+
+    public static String formatAudit(Event event, String message) {
         String time = LocalTime.now().format(TIME_FMT);
         return String.format("[%s] %s [%s] | %s (seats: %d/%d, waitlist: %d)",
                 time,

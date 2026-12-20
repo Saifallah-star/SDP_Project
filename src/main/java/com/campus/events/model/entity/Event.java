@@ -100,12 +100,7 @@ public class Event implements Subject {
         if (wasWaitlisted && !isWaitlisted(p)) {
             notifyObservers("Removed from waitlist: " + formatParticipant(p));
         } else if (wasRegistered) {
-            List<Participant> promoted = new ArrayList<>();
-            for (Participant candidate : beforeWaitlist) {
-                if (candidate != null && !candidate.equals(p) && !isWaitlisted(candidate) && isRegistered(candidate)) {
-                    promoted.add(candidate);
-                }
-            }
+            List<Participant> promoted = findPromotedParticipants(beforeWaitlist);
             if (!promoted.isEmpty()) {
                 StringBuilder promotedNames = new StringBuilder();
                 for (int i = 0; i < promoted.size(); i++) {
@@ -124,6 +119,19 @@ public class Event implements Subject {
             }
         }
         return true;
+    }
+
+    public List<Participant> findPromotedParticipants(List<Participant> beforeWaitlist) {
+        List<Participant> promoted = new ArrayList<>();
+        if (beforeWaitlist == null) {
+            return promoted;
+        }
+        for (Participant candidate : beforeWaitlist) {
+            if (candidate != null && !isWaitlisted(candidate) && isRegistered(candidate)) {
+                promoted.add(candidate);
+            }
+        }
+        return promoted;
     }
 
     private String formatParticipant(Participant p) {

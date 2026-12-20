@@ -151,7 +151,7 @@ public class JavaFXRegistrationView extends HBox implements IRegistrationView {
         roleCol.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getRole()));
         roleCol.setPrefWidth(120);
 
-        roleCol.setCellFactory(col -> new PillCell<>(v -> v.equals("Staff") ? "pill-ok" : "pill-info"));
+        roleCol.setCellFactory(col -> new PillCell<>(v -> "Staff".equalsIgnoreCase(v) ? "pill-ok" : "pill-info"));
 
         participantTable.getColumns().setAll(java.util.List.of(idCol, nameCol, roleCol));
         participantTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
@@ -208,7 +208,6 @@ public class JavaFXRegistrationView extends HBox implements IRegistrationView {
             Event match = findMatchingEvent(eventComboBox.getItems(), event);
             if (match == null) {
                 eventComboBox.getSelectionModel().clearSelection();
-                waitlistView.setItems(FXCollections.observableArrayList());
                 return;
             }
             eventComboBox.setValue(null);

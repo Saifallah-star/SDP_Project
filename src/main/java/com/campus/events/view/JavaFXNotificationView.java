@@ -1,6 +1,5 @@
 package com.campus.events.view;
 
-import com.campus.events.controller.NotificationController;
 import javafx.geometry.Insets;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.HBox;
@@ -10,7 +9,6 @@ import javafx.scene.layout.VBox;
 public class JavaFXNotificationView extends HBox implements INotificationView {
     private final ListView<String> noticeListView = new ListView<>();
     private final ListView<String> auditListView = new ListView<>();
-    private NotificationController controller;
 
     public JavaFXNotificationView() {
         setSpacing(16);
@@ -46,14 +44,6 @@ public class JavaFXNotificationView extends HBox implements INotificationView {
         auditCard.setMaxWidth(Double.MAX_VALUE);
 
         getChildren().addAll(noticeCard, auditCard);
-    }
-
-    public void setController(NotificationController controller) {
-        this.controller = controller;
-    }
-
-    public NotificationController getController() {
-        return controller;
     }
 
     @Override

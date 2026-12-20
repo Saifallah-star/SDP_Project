@@ -20,6 +20,10 @@ public final class ParticipantNotice extends AbstractObserverLog {
 
     @Override
     protected String formatEntry(Event event, String message) {
+        return formatNotice(event, message);
+    }
+
+    public static String formatNotice(Event event, String message) {
         return event.getTitle() + " [" + event.getId() + "] - " + message;
     }
 

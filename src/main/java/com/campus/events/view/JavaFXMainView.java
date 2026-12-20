@@ -10,6 +10,7 @@ import com.campus.events.model.facade.EventRegistrationFacade;
 import com.campus.events.model.repository.CampusDataRepository;
 import com.campus.events.model.repository.CsvCampusDataStore;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Objects;
 import javafx.application.Application;
 import javafx.scene.control.ToggleButton;
@@ -85,12 +86,13 @@ public class JavaFXMainView extends Application {
         eventController = new EventController(eventView, facade, repository);
         registrationController = new RegistrationController(
                 registrationView, eventController, invoker, facade, repository);
-        NotificationController notificationController = new NotificationController(notificationView, eventController);
+        List<Participant> loadedParticipants = registrationController.loadStoredParticipants();
+        eventController.loadStoredEvents(loadedParticipants);
+        new NotificationController(notificationView, eventController);
 
         eventView.setController(eventController);
         eventView.setOnEventsChanged(registrationView::updateEvents);
         registrationView.setController(registrationController);
-        notificationView.setController(notificationController);
 
         eventController.refreshEvents();
         registrationController.refreshParticipants();

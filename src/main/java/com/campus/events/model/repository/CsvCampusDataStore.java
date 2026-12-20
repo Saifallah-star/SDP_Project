@@ -61,10 +61,17 @@ public class CsvCampusDataStore implements CampusDataRepository {
 
     @Override
     public List<Event> loadEvents() {
+        return loadEvents(loadParticipants());
+    }
+
+    @Override
+    public List<Event> loadEvents(List<Participant> participants) {
         ensureSeeded();
         Map<String, Participant> byId = new HashMap<>();
-        for (Participant p : loadParticipants()) {
-            byId.put(p.getId(), p);
+        if (participants != null) {
+            for (Participant p : participants) {
+                byId.put(p.getId(), p);
+            }
         }
 
         Map<String, List<RegistrationRow>> registrationsByEvent = loadRegistrationRows();

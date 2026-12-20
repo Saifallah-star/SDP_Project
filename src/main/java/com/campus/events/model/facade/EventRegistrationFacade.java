@@ -16,16 +16,8 @@ public class EventRegistrationFacade {
     private String lastMessage;
 
     public EventRegistrationFacade() {
-        this(new OpenRegistrationPolicy());
-    }
-
-    public EventRegistrationFacade(RegistrationPolicy policy) {
-        this.policy = Objects.requireNonNull(policy, "Registration policy cannot be null");
+        this.policy = new OpenRegistrationPolicy();
         this.lastMessage = "";
-    }
-
-    public RegistrationPolicy getPolicy() {
-        return policy;
     }
 
     public void setPolicy(RegistrationPolicy policy) {
@@ -114,14 +106,12 @@ public class EventRegistrationFacade {
         if (wasWaitlisted && !event.isWaitlisted(participant)) {
             lastMessage = participant.getName() + " removed from waitlist for " + event.getTitle() + ".";
         } else if (wasRegistered) {
-            List<Participant> registeredNow = event.getRegisteredParticipants();
-            List<String> promotedNames = new ArrayList<>();
-            for (Participant candidate : beforeWaitlist) {
-                if (registeredNow.contains(candidate)) {
+            List<Participant> promoted = event.findPromotedParticipants(beforeWaitlist);
+            if (!promoted.isEmpty()) {
+                List<String> promotedNames = new ArrayList<>(promoted.size());
+                for (Participant candidate : promoted) {
                     promotedNames.add(candidate.getName());
                 }
-            }
-            if (!promotedNames.isEmpty()) {
                 lastMessage = "Cancelled registration for " + participant.getName()
                         + "; promoted from waitlist: " + String.join(", ", promotedNames) + ".";
             } else if (wasFull && event.getState() instanceof OpenState) {

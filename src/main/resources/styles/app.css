@@ -1,7 +1,7 @@
 .root{-fx-font-family:"Segoe UI";-fx-font-size:13px;-fx-background-color:-c-bg;-fx-accent:-c-accent;-fx-focus-color:-c-accent;-fx-faint-focus-color:transparent;}
 .label,.check-box{-fx-text-fill:-c-text;}
 .app-title{-fx-font-size:20px;-fx-font-weight:bold;}
-.app-subtitle,.muted,.field-label{-fx-text-fill:-c-muted;}
+.muted,.field-label{-fx-text-fill:-c-muted;}
 .header,.card{-fx-background-color:-c-surface;-fx-background-radius:18;-fx-border-color:-c-line;-fx-border-radius:18;}
 .section-title{-fx-font-size:15px;-fx-font-weight:bold;}
 .icon{-fx-fill:-c-accent;}

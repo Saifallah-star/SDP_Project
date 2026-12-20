@@ -13,6 +13,10 @@ public interface CampusDataRepository {
 
     List<Event> loadEvents();
 
+    default List<Event> loadEvents(List<Participant> participants) {
+        return loadEvents();
+    }
+
     void saveParticipants(List<Participant> participants);
 
     void saveEvents(List<Event> events);

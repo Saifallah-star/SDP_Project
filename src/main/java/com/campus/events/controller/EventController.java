@@ -1,9 +1,9 @@
 package com.campus.events.controller;
 
 import com.campus.events.model.entity.Event;
+import com.campus.events.model.entity.Participant;
 import com.campus.events.model.facade.EventRegistrationFacade;
 import com.campus.events.model.repository.CampusDataRepository;
-import com.campus.events.model.repository.CsvCampusDataStore;
 import com.campus.events.model.strategy.OpenRegistrationPolicy;
 import com.campus.events.model.strategy.RegistrationPolicy;
 import com.campus.events.model.strategy.StaffOnlyPolicy;
@@ -11,7 +11,6 @@ import com.campus.events.model.observer.Observer;
 import com.campus.events.view.IEventView;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class EventController {
@@ -22,23 +21,18 @@ public class EventController {
     private final List<Observer> observers = new ArrayList<>();
     private int nextEventNumber = 1;
 
-    public EventController(IEventView view, EventRegistrationFacade facade) {
-        this(view, facade, new CsvCampusDataStore());
-    }
-
     public EventController(IEventView view, EventRegistrationFacade facade, CampusDataRepository repository) {
         this.view = view;
         this.facade = facade;
         this.repository = repository;
-        loadStoredEvents();
     }
 
-    private void loadStoredEvents() {
+    public void loadStoredEvents(List<Participant> participants) {
         if (repository == null) {
             return;
         }
         try {
-            events.addAll(repository.loadEvents());
+            events.addAll(participants != null ? repository.loadEvents(participants) : repository.loadEvents());
             List<String> ids = new ArrayList<>(events.size());
             for (Event event : events) {
                 ids.add(event.getId());
@@ -109,10 +103,6 @@ public class EventController {
 
         facade.setPolicy(policy);
         view.showMessage("Active policy: " + policy.getName());
-    }
-
-    public List<Event> getEvents() {
-        return Collections.unmodifiableList(events);
     }
 
     public void refreshEvents() {
