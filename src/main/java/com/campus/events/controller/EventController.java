@@ -7,7 +7,7 @@ import com.campus.events.model.repository.CsvCampusDataStore;
 import com.campus.events.model.strategy.OpenRegistrationPolicy;
 import com.campus.events.model.strategy.RegistrationPolicy;
 import com.campus.events.model.strategy.StaffOnlyPolicy;
-import com.campus.events.observer.Observer;
+import com.campus.events.model.observer.Observer;
 import com.campus.events.view.IEventView;
 import java.time.LocalDate;
 import java.util.ArrayList;

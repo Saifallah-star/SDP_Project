@@ -1,4 +1,4 @@
-package com.campus.events.observer;
+package com.campus.events.model.observer;
 
 /**
  * Subject interface in the Observer pattern for attaching, detaching, and notifying observers.

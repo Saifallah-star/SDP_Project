@@ -4,9 +4,9 @@ import com.campus.events.model.entity.Event;
 import com.campus.events.model.entity.Participant;
 import com.campus.events.model.repository.CampusDataRepository;
 import com.campus.events.model.repository.CsvCampusDataStore;
-import com.campus.events.observer.ActivityAuditLog;
-import com.campus.events.observer.ParticipantNotice;
-import com.campus.events.observer.WaitlistHandler;
+import com.campus.events.model.observer.ActivityAuditLog;
+import com.campus.events.model.observer.ParticipantNotice;
+import com.campus.events.model.observer.WaitlistHandler;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

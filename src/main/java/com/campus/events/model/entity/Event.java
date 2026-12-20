@@ -4,11 +4,11 @@ import com.campus.events.model.state.ClosedState;
 import com.campus.events.model.state.EventState;
 import com.campus.events.model.state.FullState;
 import com.campus.events.model.state.OpenState;
-import com.campus.events.observer.ActivityAuditLog;
-import com.campus.events.observer.Observer;
-import com.campus.events.observer.ParticipantNotice;
-import com.campus.events.observer.Subject;
-import com.campus.events.observer.WaitlistHandler;
+import com.campus.events.model.observer.ActivityAuditLog;
+import com.campus.events.model.observer.Observer;
+import com.campus.events.model.observer.ParticipantNotice;
+import com.campus.events.model.observer.Subject;
+import com.campus.events.model.observer.WaitlistHandler;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

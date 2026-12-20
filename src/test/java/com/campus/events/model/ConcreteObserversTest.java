@@ -2,9 +2,9 @@ package com.campus.events.model;
 
 import com.campus.events.model.entity.Event;
 import com.campus.events.model.entity.Participant;
-import com.campus.events.observer.ActivityAuditLog;
-import com.campus.events.observer.ParticipantNotice;
-import com.campus.events.observer.WaitlistHandler;
+import com.campus.events.model.observer.ActivityAuditLog;
+import com.campus.events.model.observer.ParticipantNotice;
+import com.campus.events.model.observer.WaitlistHandler;
 
 import java.time.LocalDate;
 

@@ -2,8 +2,8 @@ package com.campus.events.model;
 
 import com.campus.events.model.entity.Event;
 import com.campus.events.model.entity.Participant;
-import com.campus.events.observer.Observer;
-import com.campus.events.observer.Subject;
+import com.campus.events.model.observer.Observer;
+import com.campus.events.model.observer.Subject;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

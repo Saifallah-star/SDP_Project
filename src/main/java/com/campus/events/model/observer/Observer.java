@@ -1,4 +1,4 @@
-package com.campus.events.observer;
+package com.campus.events.model.observer;
 
 import com.campus.events.model.entity.Event;
 
