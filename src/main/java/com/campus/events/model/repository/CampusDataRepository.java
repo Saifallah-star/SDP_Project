@@ -1,7 +1,7 @@
-package com.campus.events.Model.Repository;
+package com.campus.events.model.repository;
 
-import com.campus.events.Model.Entity.Event;
-import com.campus.events.Model.Entity.Participant;
+import com.campus.events.model.entity.Event;
+import com.campus.events.model.entity.Participant;
 
 import java.util.List;
 

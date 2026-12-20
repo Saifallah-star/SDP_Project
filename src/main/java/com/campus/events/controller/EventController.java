@@ -1,13 +1,13 @@
 package com.campus.events.controller;
 
-import com.campus.events.Model.Entity.Event;
-import com.campus.events.Model.Repository.CampusDataRepository;
-import com.campus.events.Model.Repository.CsvCampusDataStore;
-import com.campus.events.Observer.Interface.Observer;
-import com.campus.events.model.EventRegistrationFacade;
-import com.campus.events.model.OpenRegistrationPolicy;
-import com.campus.events.model.RegistrationPolicy;
-import com.campus.events.model.StaffOnlyPolicy;
+import com.campus.events.model.entity.Event;
+import com.campus.events.model.facade.EventRegistrationFacade;
+import com.campus.events.model.repository.CampusDataRepository;
+import com.campus.events.model.repository.CsvCampusDataStore;
+import com.campus.events.model.strategy.OpenRegistrationPolicy;
+import com.campus.events.model.strategy.RegistrationPolicy;
+import com.campus.events.model.strategy.StaffOnlyPolicy;
+import com.campus.events.observer.Observer;
 import com.campus.events.view.IEventView;
 import java.time.LocalDate;
 import java.util.ArrayList;

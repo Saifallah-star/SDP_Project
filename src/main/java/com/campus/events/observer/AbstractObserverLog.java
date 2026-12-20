@@ -1,7 +1,6 @@
-package com.campus.events.Observer.Concrete;
+package com.campus.events.observer;
 
-import com.campus.events.Model.Entity.Event;
-import com.campus.events.Observer.Interface.Observer;
+import com.campus.events.model.entity.Event;
 
 import java.util.ArrayList;
 import java.util.List;

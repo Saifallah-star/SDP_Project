@@ -1,6 +1,6 @@
-package com.campus.events.Observer.Concrete;
+package com.campus.events.observer;
 
-import com.campus.events.Model.Entity.Event;
+import com.campus.events.model.entity.Event;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;

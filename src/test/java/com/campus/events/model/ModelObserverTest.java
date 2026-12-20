@@ -1,9 +1,9 @@
-package com.campus.events.Model;
+package com.campus.events.model;
 
-import com.campus.events.Model.Entity.Event;
-import com.campus.events.Model.Entity.Participant;
-import com.campus.events.Observer.Interface.Observer;
-import com.campus.events.Observer.Interface.Subject;
+import com.campus.events.model.entity.Event;
+import com.campus.events.model.entity.Participant;
+import com.campus.events.observer.Observer;
+import com.campus.events.observer.Subject;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

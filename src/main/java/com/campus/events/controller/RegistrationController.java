@@ -1,13 +1,14 @@
 package com.campus.events.controller;
 
-import com.campus.events.Model.Entity.Event;
-import com.campus.events.Model.Entity.Participant;
-import com.campus.events.Model.Repository.CampusDataRepository;
-import com.campus.events.Model.Repository.CsvCampusDataStore;
-import com.campus.events.model.CancelCommand;
-import com.campus.events.model.CommandInvoker;
-import com.campus.events.model.EventRegistrationFacade;
-import com.campus.events.model.RegisterCommand;
+import com.campus.events.model.command.CancelCommand;
+import com.campus.events.model.command.Command;
+import com.campus.events.model.command.CommandInvoker;
+import com.campus.events.model.command.RegisterCommand;
+import com.campus.events.model.entity.Event;
+import com.campus.events.model.entity.Participant;
+import com.campus.events.model.facade.EventRegistrationFacade;
+import com.campus.events.model.repository.CampusDataRepository;
+import com.campus.events.model.repository.CsvCampusDataStore;
 import com.campus.events.view.IRegistrationView;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -98,7 +99,7 @@ public class RegistrationController {
     }
 
     private void executeRegistrationCommand(
-            com.campus.events.model.Command command,
+            Command command,
             java.util.function.BooleanSupplier succeededCheck,
             Event event) {
         invoker.setCommand(command);

@@ -1,4 +1,8 @@
-package com.campus.events.model;
+package com.campus.events.model.command;
+
+import com.campus.events.model.entity.Event;
+import com.campus.events.model.entity.Participant;
+import com.campus.events.model.facade.EventRegistrationFacade;
 
 public class CancelCommand implements Command {
     private final EventRegistrationFacade facade;

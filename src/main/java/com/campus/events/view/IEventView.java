@@ -1,6 +1,6 @@
 package com.campus.events.view;
 
-import com.campus.events.Model.Entity.Event;
+import com.campus.events.model.entity.Event;
 import java.util.List;
 
 public interface IEventView {

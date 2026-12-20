@@ -1,12 +1,12 @@
-package com.campus.events.Model;
+package com.campus.events.model;
 
-import com.campus.events.Model.Entity.Event;
-import com.campus.events.Model.Entity.Participant;
-import com.campus.events.Model.Repository.CampusDataRepository;
-import com.campus.events.Model.Repository.CsvCampusDataStore;
-import com.campus.events.Observer.Concrete.ActivityAuditLog;
-import com.campus.events.Observer.Concrete.ParticipantNotice;
-import com.campus.events.Observer.Concrete.WaitlistHandler;
+import com.campus.events.model.entity.Event;
+import com.campus.events.model.entity.Participant;
+import com.campus.events.model.repository.CampusDataRepository;
+import com.campus.events.model.repository.CsvCampusDataStore;
+import com.campus.events.observer.ActivityAuditLog;
+import com.campus.events.observer.ParticipantNotice;
+import com.campus.events.observer.WaitlistHandler;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

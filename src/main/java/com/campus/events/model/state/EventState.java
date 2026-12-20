@@ -1,7 +1,7 @@
-package com.campus.events.Model.State.Interface;
+package com.campus.events.model.state;
 
-import com.campus.events.Model.Entity.Event;
-import com.campus.events.Model.Entity.Participant;
+import com.campus.events.model.entity.Event;
+import com.campus.events.model.entity.Participant;
 
 public interface EventState {
     boolean register(Event e, Participant p);

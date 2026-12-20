@@ -1,4 +1,7 @@
-package com.campus.events.model;
+package com.campus.events.model.strategy;
+
+import com.campus.events.model.entity.Event;
+import com.campus.events.model.entity.Participant;
 
 public class StaffOnlyPolicy implements RegistrationPolicy {
 

@@ -1,10 +1,10 @@
-package com.campus.events.Model.Repository;
+package com.campus.events.model.repository;
 
-import com.campus.events.Model.Entity.Event;
-import com.campus.events.Model.Entity.Participant;
-import com.campus.events.Model.State.Concrete.ClosedState;
-import com.campus.events.Model.State.Concrete.FullState;
-import com.campus.events.Model.State.Concrete.OpenState;
+import com.campus.events.model.entity.Event;
+import com.campus.events.model.entity.Participant;
+import com.campus.events.model.state.ClosedState;
+import com.campus.events.model.state.FullState;
+import com.campus.events.model.state.OpenState;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;

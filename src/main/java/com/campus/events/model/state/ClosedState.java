@@ -1,8 +1,7 @@
-package com.campus.events.Model.State.Concrete;
+package com.campus.events.model.state;
 
-import com.campus.events.Model.Entity.Event;
-import com.campus.events.Model.Entity.Participant;
-import com.campus.events.Model.State.Interface.EventState;
+import com.campus.events.model.entity.Event;
+import com.campus.events.model.entity.Participant;
 
 public class ClosedState implements EventState {
     @Override
