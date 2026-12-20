@@ -1,8 +1,8 @@
 package com.campus.events.view;
 
 import com.campus.events.controller.RegistrationController;
-import com.campus.events.Model.Entity.Event;
-import com.campus.events.Model.Entity.Participant;
+import com.campus.events.model.entity.Event;
+import com.campus.events.model.entity.Participant;
 import java.util.List;
 import java.util.Queue;
 import javafx.beans.property.SimpleStringProperty;
@@ -10,6 +10,7 @@ import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -47,13 +48,14 @@ public class JavaFXRegistrationView extends HBox implements IRegistrationView {
         Event nextSelected = null;
         updatingEvents = true;
         try {
+            nextSelected = findMatchingEvent(safeEvents, selected);
+            if (nextSelected == null && !safeEvents.isEmpty()) {
+                nextSelected = safeEvents.get(0);
+            }
             eventComboBox.setItems(FXCollections.observableArrayList(safeEvents));
-            if (selected != null && safeEvents.contains(selected)) {
-                eventComboBox.setValue(selected);
-                nextSelected = selected;
-            } else if (!safeEvents.isEmpty()) {
-                eventComboBox.getSelectionModel().selectFirst();
-                nextSelected = eventComboBox.getValue();
+            if (nextSelected != null) {
+                eventComboBox.setValue(null);
+                eventComboBox.setValue(nextSelected);
             } else {
                 eventComboBox.getSelectionModel().clearSelection();
             }
@@ -77,6 +79,8 @@ public class JavaFXRegistrationView extends HBox implements IRegistrationView {
     private HBox buildActionBar() {
         eventComboBox.setPromptText("Choose an event");
         eventComboBox.setMaxWidth(Double.MAX_VALUE);
+        eventComboBox.setCellFactory(lv -> createEventCell());
+        eventComboBox.setButtonCell(createEventCell());
         eventComboBox.setOnAction(e -> {
             if (!updatingEvents && controller != null) {
                 controller.handleSelectEvent(eventComboBox.getValue());
@@ -147,7 +151,7 @@ public class JavaFXRegistrationView extends HBox implements IRegistrationView {
         roleCol.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getRole()));
         roleCol.setPrefWidth(120);
 
-        roleCol.setCellFactory(col -> new PillCell<>(v -> v.equals("Staff") ? "pill-ok" : "pill-info"));
+        roleCol.setCellFactory(col -> new PillCell<>(v -> "Staff".equalsIgnoreCase(v) ? "pill-ok" : "pill-info"));
 
         participantTable.getColumns().setAll(java.util.List.of(idCol, nameCol, roleCol));
         participantTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
@@ -172,6 +176,44 @@ public class JavaFXRegistrationView extends HBox implements IRegistrationView {
         participantTable.setItems(FXCollections.observableArrayList(safeList));
         if (current != null && safeList.contains(current)) {
             participantTable.getSelectionModel().select(current);
+        }
+    }
+
+    private static ListCell<Event> createEventCell() {
+        return new ListCell<>() {
+            @Override
+            protected void updateItem(Event item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.toString());
+            }
+        };
+    }
+
+    private static Event findMatchingEvent(List<Event> items, Event target) {
+        if (items == null || target == null) {
+            return null;
+        }
+        for (Event candidate : items) {
+            if (target.equals(candidate)) {
+                return candidate;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public void selectEvent(Event event) {
+        updatingEvents = true;
+        try {
+            Event match = findMatchingEvent(eventComboBox.getItems(), event);
+            if (match == null) {
+                eventComboBox.getSelectionModel().clearSelection();
+                return;
+            }
+            eventComboBox.setValue(null);
+            eventComboBox.setValue(match);
+        } finally {
+            updatingEvents = false;
         }
     }
 

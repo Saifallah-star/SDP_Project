@@ -1,13 +1,13 @@
 package com.campus.events.controller;
 
-import com.campus.events.Model.Entity.Event;
-import com.campus.events.Model.Entity.Participant;
-import com.campus.events.Model.Repository.CampusDataRepository;
-import com.campus.events.Model.Repository.CsvCampusDataStore;
-import com.campus.events.model.CancelCommand;
-import com.campus.events.model.CommandInvoker;
-import com.campus.events.model.EventRegistrationFacade;
-import com.campus.events.model.RegisterCommand;
+import com.campus.events.model.command.CancelCommand;
+import com.campus.events.model.command.Command;
+import com.campus.events.model.command.CommandInvoker;
+import com.campus.events.model.command.RegisterCommand;
+import com.campus.events.model.entity.Event;
+import com.campus.events.model.entity.Participant;
+import com.campus.events.model.facade.EventRegistrationFacade;
+import com.campus.events.model.repository.CampusDataRepository;
 import com.campus.events.view.IRegistrationView;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -28,14 +28,6 @@ public class RegistrationController {
             IRegistrationView view,
             EventController eventController,
             CommandInvoker invoker,
-            EventRegistrationFacade facade) {
-        this(view, eventController, invoker, facade, new CsvCampusDataStore());
-    }
-
-    public RegistrationController(
-            IRegistrationView view,
-            EventController eventController,
-            CommandInvoker invoker,
             EventRegistrationFacade facade,
             CampusDataRepository repository) {
         this.view = view;
@@ -43,12 +35,11 @@ public class RegistrationController {
         this.invoker = invoker;
         this.facade = facade;
         this.repository = repository;
-        loadStoredParticipants();
     }
 
-    private void loadStoredParticipants() {
+    public List<Participant> loadStoredParticipants() {
         if (repository == null) {
-            return;
+            return Collections.emptyList();
         }
         try {
             participants.addAll(repository.loadParticipants());
@@ -60,6 +51,7 @@ public class RegistrationController {
         } catch (RuntimeException ex) {
             view.showError("Could not load saved participants: " + ex.getMessage());
         }
+        return Collections.unmodifiableList(participants);
     }
 
     public Participant handleAddParticipant(String name, String role) {
@@ -75,15 +67,19 @@ public class RegistrationController {
         String id = String.format("P-%03d", nextParticipantNumber++);
         Participant participant = new Participant(id, name.trim(), role);
         participants.add(participant);
+        boolean saved = true;
         if (repository != null) {
             try {
                 repository.saveParticipants(participants);
             } catch (RuntimeException ex) {
+                saved = false;
                 view.showError("Could not save participants: " + ex.getMessage());
             }
         }
         view.showParticipants(new ArrayList<>(participants));
-        view.showMessage("Added participant: " + participant.getName());
+        if (saved) {
+            view.showMessage("Added participant: " + participant.getName());
+        }
         return participant;
     }
 
@@ -98,7 +94,7 @@ public class RegistrationController {
     }
 
     private void executeRegistrationCommand(
-            com.campus.events.model.Command command,
+            Command command,
             java.util.function.BooleanSupplier succeededCheck,
             Event event) {
         invoker.setCommand(command);
@@ -106,13 +102,16 @@ public class RegistrationController {
 
         selectedEvent = event;
         boolean succeeded = succeededCheck.getAsBoolean();
+        boolean saved = true;
         if (succeeded) {
-            eventController.saveEvents();
+            saved = eventController.saveEvents();
         }
         syncAfterChange();
 
         if (succeeded) {
-            view.showMessage(facade.getLastMessage());
+            if (saved) {
+                view.showMessage(facade.getLastMessage());
+            }
         } else {
             view.showError(facade.getLastMessage());
         }
@@ -125,15 +124,12 @@ public class RegistrationController {
 
     public void handleSelectEvent(Event event) {
         selectedEvent = event;
+        view.selectEvent(event);
         if (event == null) {
             view.showWaitlist(new LinkedList<>());
         } else {
             view.showWaitlist(new LinkedList<>(event.getWaitlist()));
         }
-    }
-
-    public List<Participant> getParticipants() {
-        return Collections.unmodifiableList(participants);
     }
 
     private void syncAfterChange() {

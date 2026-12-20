@@ -3,13 +3,14 @@ package com.campus.events.view;
 import com.campus.events.controller.EventController;
 import com.campus.events.controller.NotificationController;
 import com.campus.events.controller.RegistrationController;
-import com.campus.events.Model.Entity.Event;
-import com.campus.events.Model.Entity.Participant;
-import com.campus.events.Model.Repository.CampusDataRepository;
-import com.campus.events.Model.Repository.CsvCampusDataStore;
-import com.campus.events.model.CommandInvoker;
-import com.campus.events.model.EventRegistrationFacade;
+import com.campus.events.model.command.CommandInvoker;
+import com.campus.events.model.entity.Event;
+import com.campus.events.model.entity.Participant;
+import com.campus.events.model.facade.EventRegistrationFacade;
+import com.campus.events.model.repository.CampusDataRepository;
+import com.campus.events.model.repository.CsvCampusDataStore;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Objects;
 import javafx.application.Application;
 import javafx.scene.control.ToggleButton;
@@ -51,7 +52,6 @@ public class JavaFXMainView extends Application {
     @Override
     public void start(Stage stage) {
         this.primaryStage = stage;
-        wireMvc();
 
         BorderPane layout = new BorderPane();
         layout.setPadding(new Insets(18));
@@ -65,6 +65,8 @@ public class JavaFXMainView extends Application {
         StackPane.setAlignment(toast, Pos.BOTTOM_CENTER);
         StackPane.setMargin(toast, new Insets(0, 0, 24, 0));
         root.getChildren().addAll(overlay, toast);
+
+        wireMvc();
 
         scene = new Scene(root, 1020, 680);
         applyTheme();
@@ -84,12 +86,13 @@ public class JavaFXMainView extends Application {
         eventController = new EventController(eventView, facade, repository);
         registrationController = new RegistrationController(
                 registrationView, eventController, invoker, facade, repository);
-        NotificationController notificationController = new NotificationController(notificationView, eventController);
+        List<Participant> loadedParticipants = registrationController.loadStoredParticipants();
+        eventController.loadStoredEvents(loadedParticipants);
+        new NotificationController(notificationView, eventController);
 
         eventView.setController(eventController);
         eventView.setOnEventsChanged(registrationView::updateEvents);
         registrationView.setController(registrationController);
-        notificationView.setController(notificationController);
 
         eventController.refreshEvents();
         registrationController.refreshParticipants();

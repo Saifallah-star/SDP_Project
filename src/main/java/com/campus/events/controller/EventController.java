@@ -1,17 +1,16 @@
 package com.campus.events.controller;
 
-import com.campus.events.Model.Entity.Event;
-import com.campus.events.Model.Repository.CampusDataRepository;
-import com.campus.events.Model.Repository.CsvCampusDataStore;
-import com.campus.events.Observer.Interface.Observer;
-import com.campus.events.model.EventRegistrationFacade;
-import com.campus.events.model.OpenRegistrationPolicy;
-import com.campus.events.model.RegistrationPolicy;
-import com.campus.events.model.StaffOnlyPolicy;
+import com.campus.events.model.entity.Event;
+import com.campus.events.model.entity.Participant;
+import com.campus.events.model.facade.EventRegistrationFacade;
+import com.campus.events.model.repository.CampusDataRepository;
+import com.campus.events.model.strategy.OpenRegistrationPolicy;
+import com.campus.events.model.strategy.RegistrationPolicy;
+import com.campus.events.model.strategy.StaffOnlyPolicy;
+import com.campus.events.model.observer.Observer;
 import com.campus.events.view.IEventView;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class EventController {
@@ -22,23 +21,18 @@ public class EventController {
     private final List<Observer> observers = new ArrayList<>();
     private int nextEventNumber = 1;
 
-    public EventController(IEventView view, EventRegistrationFacade facade) {
-        this(view, facade, new CsvCampusDataStore());
-    }
-
     public EventController(IEventView view, EventRegistrationFacade facade, CampusDataRepository repository) {
         this.view = view;
         this.facade = facade;
         this.repository = repository;
-        loadStoredEvents();
     }
 
-    private void loadStoredEvents() {
+    public void loadStoredEvents(List<Participant> participants) {
         if (repository == null) {
             return;
         }
         try {
-            events.addAll(repository.loadEvents());
+            events.addAll(participants != null ? repository.loadEvents(participants) : repository.loadEvents());
             List<String> ids = new ArrayList<>(events.size());
             for (Event event : events) {
                 ids.add(event.getId());
@@ -79,22 +73,26 @@ public class EventController {
             event.registerObserver(observer);
         }
         events.add(event);
-        saveEvents();
+        boolean saved = saveEvents();
 
         event.notifyObservers("Event created (capacity: " + capacity + ", waitlist: " + waitlistAllowed + ")");
         refreshEvents();
-        view.showMessage("Created event: " + event.getTitle());
+        if (saved) {
+            view.showMessage("Created event: " + event.getTitle());
+        }
         return event;
     }
 
-    public void saveEvents() {
+    public boolean saveEvents() {
         if (repository == null) {
-            return;
+            return true;
         }
         try {
             repository.saveEvents(events);
+            return true;
         } catch (RuntimeException ex) {
             view.showError("Could not save events: " + ex.getMessage());
+            return false;
         }
     }
 
@@ -105,10 +103,6 @@ public class EventController {
 
         facade.setPolicy(policy);
         view.showMessage("Active policy: " + policy.getName());
-    }
-
-    public List<Event> getEvents() {
-        return Collections.unmodifiableList(events);
     }
 
     public void refreshEvents() {
