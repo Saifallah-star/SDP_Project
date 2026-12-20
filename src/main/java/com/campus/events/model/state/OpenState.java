@@ -9,7 +9,7 @@ public class OpenState implements EventState {
         if (e == null || p == null) {
             return false;
         }
-        if (e.isRegistered(p)) {
+        if (e.isRegistered(p) || e.isWaitlisted(p)) {
             return false;
         }
         if (e.getAvailableSeats() <= 0) {
@@ -28,6 +28,9 @@ public class OpenState implements EventState {
     public boolean cancel(Event e, Participant p) {
         if (e == null || p == null) {
             return false;
+        }
+        if (e.isWaitlisted(p)) {
+            return e.removeFromWaitlist(p);
         }
         if (!e.isRegistered(p)) {
             return false;

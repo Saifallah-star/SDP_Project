@@ -76,15 +76,19 @@ public class RegistrationController {
         String id = String.format("P-%03d", nextParticipantNumber++);
         Participant participant = new Participant(id, name.trim(), role);
         participants.add(participant);
+        boolean saved = true;
         if (repository != null) {
             try {
                 repository.saveParticipants(participants);
             } catch (RuntimeException ex) {
+                saved = false;
                 view.showError("Could not save participants: " + ex.getMessage());
             }
         }
         view.showParticipants(new ArrayList<>(participants));
-        view.showMessage("Added participant: " + participant.getName());
+        if (saved) {
+            view.showMessage("Added participant: " + participant.getName());
+        }
         return participant;
     }
 
@@ -107,13 +111,16 @@ public class RegistrationController {
 
         selectedEvent = event;
         boolean succeeded = succeededCheck.getAsBoolean();
+        boolean saved = true;
         if (succeeded) {
-            eventController.saveEvents();
+            saved = eventController.saveEvents();
         }
         syncAfterChange();
 
         if (succeeded) {
-            view.showMessage(facade.getLastMessage());
+            if (saved) {
+                view.showMessage(facade.getLastMessage());
+            }
         } else {
             view.showError(facade.getLastMessage());
         }
@@ -126,6 +133,7 @@ public class RegistrationController {
 
     public void handleSelectEvent(Event event) {
         selectedEvent = event;
+        view.selectEvent(event);
         if (event == null) {
             view.showWaitlist(new LinkedList<>());
         } else {

@@ -51,7 +51,6 @@ public class JavaFXMainView extends Application {
     @Override
     public void start(Stage stage) {
         this.primaryStage = stage;
-        wireMvc();
 
         BorderPane layout = new BorderPane();
         layout.setPadding(new Insets(18));
@@ -65,6 +64,8 @@ public class JavaFXMainView extends Application {
         StackPane.setAlignment(toast, Pos.BOTTOM_CENTER);
         StackPane.setMargin(toast, new Insets(0, 0, 24, 0));
         root.getChildren().addAll(overlay, toast);
+
+        wireMvc();
 
         scene = new Scene(root, 1020, 680);
         applyTheme();

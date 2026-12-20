@@ -28,12 +28,13 @@ public class FullState implements EventState {
         }
         if (e.isRegistered(p)) {
             e.removeRegisteredParticipant(p);
-            if (e.hasWaitlistedParticipants()) {
+            while (e.getAvailableSeats() > 0 && e.hasWaitlistedParticipants()) {
                 Participant next = e.pollNextWaitlisted();
                 if (next != null) {
                     e.addRegisteredParticipant(next);
                 }
-            } else if (e.getAvailableSeats() > 0) {
+            }
+            if (e.getAvailableSeats() > 0) {
                 e.setState(new OpenState());
             }
             return true;

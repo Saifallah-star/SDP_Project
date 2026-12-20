@@ -10,6 +10,7 @@ import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -47,13 +48,21 @@ public class JavaFXRegistrationView extends HBox implements IRegistrationView {
         Event nextSelected = null;
         updatingEvents = true;
         try {
+            if (selected != null) {
+                for (Event candidate : safeEvents) {
+                    if (selected.equals(candidate)) {
+                        nextSelected = candidate;
+                        break;
+                    }
+                }
+            }
+            if (nextSelected == null && !safeEvents.isEmpty()) {
+                nextSelected = safeEvents.get(0);
+            }
             eventComboBox.setItems(FXCollections.observableArrayList(safeEvents));
-            if (selected != null && safeEvents.contains(selected)) {
-                eventComboBox.setValue(selected);
-                nextSelected = selected;
-            } else if (!safeEvents.isEmpty()) {
-                eventComboBox.getSelectionModel().selectFirst();
-                nextSelected = eventComboBox.getValue();
+            if (nextSelected != null) {
+                eventComboBox.setValue(null);
+                eventComboBox.setValue(nextSelected);
             } else {
                 eventComboBox.getSelectionModel().clearSelection();
             }
@@ -77,6 +86,8 @@ public class JavaFXRegistrationView extends HBox implements IRegistrationView {
     private HBox buildActionBar() {
         eventComboBox.setPromptText("Choose an event");
         eventComboBox.setMaxWidth(Double.MAX_VALUE);
+        eventComboBox.setCellFactory(lv -> createEventCell());
+        eventComboBox.setButtonCell(createEventCell());
         eventComboBox.setOnAction(e -> {
             if (!updatingEvents && controller != null) {
                 controller.handleSelectEvent(eventComboBox.getValue());
@@ -172,6 +183,39 @@ public class JavaFXRegistrationView extends HBox implements IRegistrationView {
         participantTable.setItems(FXCollections.observableArrayList(safeList));
         if (current != null && safeList.contains(current)) {
             participantTable.getSelectionModel().select(current);
+        }
+    }
+
+    private static ListCell<Event> createEventCell() {
+        return new ListCell<>() {
+            @Override
+            protected void updateItem(Event item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.toString());
+            }
+        };
+    }
+
+    @Override
+    public void selectEvent(Event event) {
+        updatingEvents = true;
+        try {
+            if (event == null) {
+                eventComboBox.getSelectionModel().clearSelection();
+                waitlistView.setItems(FXCollections.observableArrayList());
+                return;
+            }
+            Event match = event;
+            for (Event candidate : eventComboBox.getItems()) {
+                if (event.equals(candidate)) {
+                    match = candidate;
+                    break;
+                }
+            }
+            eventComboBox.setValue(null);
+            eventComboBox.setValue(match);
+        } finally {
+            updatingEvents = false;
         }
     }
 

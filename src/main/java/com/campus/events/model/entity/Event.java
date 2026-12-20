@@ -90,7 +90,7 @@ public class Event implements Subject {
         boolean wasRegistered = isRegistered(p);
         boolean wasWaitlisted = isWaitlisted(p);
         boolean wasFull = state instanceof FullState;
-        Participant nextWaitlisted = waitlist.peek();
+        List<Participant> beforeWaitlist = new ArrayList<>(waitlist);
 
         boolean succeeded = state.cancel(this, p);
         if (!succeeded || p == null) {
@@ -100,9 +100,22 @@ public class Event implements Subject {
         if (wasWaitlisted && !isWaitlisted(p)) {
             notifyObservers("Removed from waitlist: " + formatParticipant(p));
         } else if (wasRegistered) {
-            if (nextWaitlisted != null && isRegistered(nextWaitlisted)) {
+            List<Participant> promoted = new ArrayList<>();
+            for (Participant candidate : beforeWaitlist) {
+                if (candidate != null && !candidate.equals(p) && !isWaitlisted(candidate) && isRegistered(candidate)) {
+                    promoted.add(candidate);
+                }
+            }
+            if (!promoted.isEmpty()) {
+                StringBuilder promotedNames = new StringBuilder();
+                for (int i = 0; i < promoted.size(); i++) {
+                    if (i > 0) {
+                        promotedNames.append(", ");
+                    }
+                    promotedNames.append(formatParticipant(promoted.get(i)));
+                }
                 notifyObservers("Cancelled registration: " + formatParticipant(p)
-                        + "; promoted from waitlist: " + formatParticipant(nextWaitlisted));
+                        + "; promoted from waitlist: " + promotedNames);
             } else if (wasFull && state instanceof OpenState) {
                 notifyObservers("Cancelled registration: " + formatParticipant(p)
                         + " (seat opened: " + getAvailableSeats() + " available)");
@@ -238,6 +251,22 @@ public class Event implements Subject {
 
     public Participant pollNextWaitlisted() {
         return waitlist.poll();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Event that)) {
+            return false;
+        }
+        return Objects.equals(id, that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 
     @Override

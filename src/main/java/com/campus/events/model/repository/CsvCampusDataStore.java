@@ -138,22 +138,42 @@ public class CsvCampusDataStore implements CampusDataRepository {
             List<RegistrationRow> rows,
             Map<String, Participant> byId,
             String persistedStatus) {
-        List<RegistrationRow> sorted = new ArrayList<>(rows);
-        sorted.sort(Comparator.comparingInt(RegistrationRow::position));
+        List<RegistrationRow> registeredRows = new ArrayList<>();
+        List<RegistrationRow> waitlistedRows = new ArrayList<>();
+        for (RegistrationRow row : rows) {
+            if (STATUS_REGISTERED.equalsIgnoreCase(row.status())) {
+                registeredRows.add(row);
+            } else if (STATUS_WAITLISTED.equalsIgnoreCase(row.status())) {
+                waitlistedRows.add(row);
+            }
+        }
+        registeredRows.sort(Comparator.comparingInt(RegistrationRow::position));
+        waitlistedRows.sort(Comparator.comparingInt(RegistrationRow::position));
 
-        for (RegistrationRow row : sorted) {
+        for (RegistrationRow row : registeredRows) {
             Participant participant = byId.get(row.participantId());
             if (participant == null || event.isRegistered(participant) || event.isWaitlisted(participant)) {
                 continue;
             }
-            if (STATUS_REGISTERED.equalsIgnoreCase(row.status()) && event.getAvailableSeats() > 0) {
+            if (event.getAvailableSeats() > 0) {
                 event.addRegisteredParticipant(participant);
-            } else if (STATUS_WAITLISTED.equalsIgnoreCase(row.status())) {
+            }
+        }
+
+        boolean isClosed = "Closed".equalsIgnoreCase(persistedStatus);
+        for (RegistrationRow row : waitlistedRows) {
+            Participant participant = byId.get(row.participantId());
+            if (participant == null || event.isRegistered(participant) || event.isWaitlisted(participant)) {
+                continue;
+            }
+            if (!isClosed && event.getAvailableSeats() > 0) {
+                event.addRegisteredParticipant(participant);
+            } else {
                 event.addToWaitlist(participant);
             }
         }
 
-        if ("Closed".equalsIgnoreCase(persistedStatus)) {
+        if (isClosed) {
             event.setState(new ClosedState());
         } else if (event.getAvailableSeats() <= 0) {
             event.setState(new FullState());

@@ -79,22 +79,26 @@ public class EventController {
             event.registerObserver(observer);
         }
         events.add(event);
-        saveEvents();
+        boolean saved = saveEvents();
 
         event.notifyObservers("Event created (capacity: " + capacity + ", waitlist: " + waitlistAllowed + ")");
         refreshEvents();
-        view.showMessage("Created event: " + event.getTitle());
+        if (saved) {
+            view.showMessage("Created event: " + event.getTitle());
+        }
         return event;
     }
 
-    public void saveEvents() {
+    public boolean saveEvents() {
         if (repository == null) {
-            return;
+            return true;
         }
         try {
             repository.saveEvents(events);
+            return true;
         } catch (RuntimeException ex) {
             view.showError("Could not save events: " + ex.getMessage());
+            return false;
         }
     }
 
