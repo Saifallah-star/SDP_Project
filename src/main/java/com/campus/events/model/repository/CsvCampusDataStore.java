@@ -157,6 +157,8 @@ public class CsvCampusDataStore implements CampusDataRepository {
             }
             if (event.getAvailableSeats() > 0) {
                 event.addRegisteredParticipant(participant);
+            } else {
+                event.addToWaitlist(participant);
             }
         }
 

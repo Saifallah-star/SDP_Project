@@ -21,6 +21,7 @@ public class CsvCampusDataStoreTest {
         testAutoSeedWhenDirectoryMissing();
         testRoundTripSaveAndSilentHydration();
         testMultilineCsvAndStateConsistency();
+        testOverCapacityRegisteredRowsPreservedOnWaitlist();
         testNextSequenceNumberAndDefaultSeed();
         System.out.println("CsvCampusDataStoreTest passed.");
     }
@@ -117,6 +118,44 @@ public class CsvCampusDataStoreTest {
             ModelObserverTest.assertEquals("Line1\nLine2 Event", events.get(0).getTitle(), "Multiline title preserved");
             ModelObserverTest.assertEquals("Open", events.get(0).getStatus(),
                     "Actual seat availability overrides stale Full status");
+        } finally {
+            deleteRecursively(tempDir);
+        }
+    }
+
+    private static void testOverCapacityRegisteredRowsPreservedOnWaitlist() throws IOException {
+        Path tempDir = Files.createTempDirectory("campus-csv-overcap-");
+        try {
+            Files.writeString(tempDir.resolve("participants.csv"),
+                    "id,name,role\n"
+                            + "P-101,Alice,Student\n"
+                            + "P-102,Bob,Student\n"
+                            + "P-103,Carol,Student\n"
+                            + "P-104,Dave,Student\n",
+                    StandardCharsets.UTF_8);
+            Files.writeString(tempDir.resolve("events.csv"),
+                    "id,title,date,capacity,waitlistAllowed,status\n"
+                            + "EV-100,Small Seminar,2026-12-25,1,true,Full\n",
+                    StandardCharsets.UTF_8);
+            Files.writeString(tempDir.resolve("registrations.csv"),
+                    "eventId,participantId,status,position\n"
+                            + "EV-100,P-101,REGISTERED,1\n"
+                            + "EV-100,P-102,REGISTERED,2\n"
+                            + "EV-100,P-103,REGISTERED,3\n"
+                            + "EV-100,P-104,WAITLISTED,1\n",
+                    StandardCharsets.UTF_8);
+
+            CsvCampusDataStore repo = new CsvCampusDataStore(tempDir);
+            List<Event> events = repo.loadEvents();
+            ModelObserverTest.assertEquals(1, events.size(), "1 over-capacity event loaded");
+            Event loaded = events.get(0);
+            ModelObserverTest.assertEquals("Full", loaded.getStatus(), "Over-capacity event is Full");
+            ModelObserverTest.assertEquals(1, loaded.getRegisteredParticipants().size(), "Capacity limit respected for registered");
+            ModelObserverTest.assertEquals("P-101", loaded.getRegisteredParticipants().get(0).getId(), "First registered kept");
+            ModelObserverTest.assertEquals(3, loaded.getWaitlist().size(), "Overflow REGISTERED rows moved to waitlist");
+            List<String> waitlistIds = loaded.getWaitlist().stream().map(Participant::getId).toList();
+            ModelObserverTest.assertEquals(List.of("P-102", "P-103", "P-104"), waitlistIds,
+                    "Overflow REGISTERED rows preserved ahead of WAITLISTED rows in order");
         } finally {
             deleteRecursively(tempDir);
         }

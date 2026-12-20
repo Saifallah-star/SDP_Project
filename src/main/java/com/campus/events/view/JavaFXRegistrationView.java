@@ -48,14 +48,7 @@ public class JavaFXRegistrationView extends HBox implements IRegistrationView {
         Event nextSelected = null;
         updatingEvents = true;
         try {
-            if (selected != null) {
-                for (Event candidate : safeEvents) {
-                    if (selected.equals(candidate)) {
-                        nextSelected = candidate;
-                        break;
-                    }
-                }
-            }
+            nextSelected = findMatchingEvent(safeEvents, selected);
             if (nextSelected == null && !safeEvents.isEmpty()) {
                 nextSelected = safeEvents.get(0);
             }
@@ -196,21 +189,27 @@ public class JavaFXRegistrationView extends HBox implements IRegistrationView {
         };
     }
 
+    private static Event findMatchingEvent(List<Event> items, Event target) {
+        if (items == null || target == null) {
+            return null;
+        }
+        for (Event candidate : items) {
+            if (target.equals(candidate)) {
+                return candidate;
+            }
+        }
+        return null;
+    }
+
     @Override
     public void selectEvent(Event event) {
         updatingEvents = true;
         try {
-            if (event == null) {
+            Event match = findMatchingEvent(eventComboBox.getItems(), event);
+            if (match == null) {
                 eventComboBox.getSelectionModel().clearSelection();
                 waitlistView.setItems(FXCollections.observableArrayList());
                 return;
-            }
-            Event match = event;
-            for (Event candidate : eventComboBox.getItems()) {
-                if (event.equals(candidate)) {
-                    match = candidate;
-                    break;
-                }
             }
             eventComboBox.setValue(null);
             eventComboBox.setValue(match);
